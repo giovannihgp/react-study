@@ -1,0 +1,11 @@
+.navegador {
+    /* display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap; */
+
+    padding: 30px;
+    margin: 10px;
+    border-radius: 8px;
+
+}

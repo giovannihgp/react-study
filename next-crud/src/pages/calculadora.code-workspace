@@ -1,0 +1,23 @@
+{
+	"folders": [
+		{
+			"path": "../../../calculadora"
+		},
+		{
+			"path": "../../../curso-react"
+		},
+		{
+			"path": "../../../navegacao"
+		},
+		{
+			"path": "../../../hooks"
+		},
+		{
+			"path": "../../../fundamentos"
+		},
+		{
+			"path": "../.."
+		}
+	],
+	"settings": {}
+}

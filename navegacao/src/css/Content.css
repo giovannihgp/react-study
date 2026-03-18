@@ -1,0 +1,7 @@
+.Content {
+    display: flex;
+    flex-grow: 1;
+    margin-left: 1px;
+    background-color: #E0F2F1;
+    padding: 30px;
+}

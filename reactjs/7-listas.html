@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta nome="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js</title>
+</head>
+<body>
+    <div id="root" class="bg-blue"></div>
+
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        function ListaNomes() {
+            const [nomes] = React.useState(['Anna', 'Maria', 'Ariel', 'Lucia']);
+
+            return (
+                <ul>
+                    {nomes.map((nome, index) => (
+                        <li key={`${index}-${nome}`}>{nome}</li>
+                    ))}    
+                </ul>
+            )
+        }
+
+        function App() {
+            return (
+                <main className="p-3">
+                    <ListaNomes />
+                </main>
+            )
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+    </script>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js</title>
+</head>
+<body>
+    <div id="root" class="bg-blue"></div>
+
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        function Counter() {
+            const [counter, setCounter] = React.useState(0)
+
+            return (
+                <>
+                    <p>Contador: { counter }</p>
+
+                    <p>{ counter > 10 ? 'Maior que 10' : 'Menor que 10'}</p>
+                    
+                    { counter === 10 && <p>Igual a 10</p> }
+
+                    <button className="bg-sky-500 hover:bg-sky-700 m-3 p-3 rounded-lg text-white" onClick={() => setCounter((state) => state -1)}>Decrementar</button>
+                    <button className="bg-sky-500 hover:bg-sky-700 m-3 p-3 rounded-lg text-white" onClick={() => setCounter(0)}>Atualizar</button>
+                    <button className="bg-sky-500 hover:bg-sky-700 m-3 p-3 rounded-lg text-white" onClick={() => setCounter((state) => state + 1)}>Incrementar</button>
+                </>
+            )
+        }
+
+        function App() {
+            return (
+                <main className="p-3">
+                    <Counter />
+                </main>
+            )
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+    </script>
+</body>
+</html>

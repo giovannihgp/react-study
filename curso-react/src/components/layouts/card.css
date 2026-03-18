@@ -1,0 +1,25 @@
+div.body {
+    background-color: blue;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 5px solid blue;
+    margin: 30px;
+    display: flex;
+    flex-direction: column;
+    min-width: 200px;
+    padding: 1px;
+}
+div h1 {
+    color: #fff;
+    display: flex;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 25px;
+}
+div .conteudo {
+    padding: 2px;
+    background-color: floralwhite;
+    flex: 1;
+    border-radius: 10px;
+    overflow: hidden;
+}

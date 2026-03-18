@@ -1,0 +1,298 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Rubik&display=swap" rel="stylesheet">
+    <title>React.js</title>
+
+    <style type="text/tailwindcss">
+        @theme {
+            --text: #EBEBEB;
+            --text-secondary: #6B6B6B;
+            --primary: #462878;
+            --background: #2D2A37;
+
+            --gradient: 180deg, 
+                rgba(0, 0, 0, 0.05) 0%, 
+                rgba(255, 255, 255, 0.05) 100%;
+        
+            --gradient-hover: 180deg, 
+                rgba(0, 0, 0, 0.1) 0%, 
+                rgba(255, 255, 255, 0.1) 100%;
+        
+            --shadow: 0px 11px 7px 0px rgba(0, 0, 0, 0.01), 
+                0px 7px 7px 0px rgba(0, 0, 0, 0.04), 
+                0px 4px 6px 0px rgba(0, 0, 0, 0.10), 
+                0px 2px 4px 0px rgba(0, 0, 0, 0.26), 
+                0px 0px 2px 0px rgba(0, 0, 0, 0.29), 
+                0px 2px 3px 0px rgba(255, 255, 255, 0.06) inset;
+        
+            --font-sans: 'Rubik', sans-serif;
+        }
+    </style>
+
+</head>
+<body class="bg-linear-[180deg,_#807ECE_0%,_#807ECE_100%] min-h-screen text-(--text) font-(--font-sans)">
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        const variacaoTexto = {
+            default: 'text-xl',
+            muted: 'text-xl text-(--text-secondary)',
+            heading: 'text-2xl',
+            blast: 'text-3xl'
+        }
+
+        function Texto({ as = 'span', children, variacao = 'default', className, ...props}) {
+            return React.createElement(
+                as,
+                {
+                    className: `${variacaoTexto[variacao]} ${className ? className : ''}`,
+                    ...props,
+                },
+                children
+            )
+        }
+
+        const variacaoBotao = {
+            default: 'bg-(--background)',
+            primary: 'bg-(--primary)'
+        }
+
+        const buttons = [
+            [
+                { input: 'CE' },
+                { input: 'C', className: 'flex-1 h-16' },
+                { input: '/' , variacao: 'primary' }
+            ],
+            [
+                { input: '7' },
+                { input: '8' },
+                { input: '9' },
+                { input: '*', variacao: 'primary' }
+            ],
+            [
+                { input: '4' },
+                { input: '5' },
+                { input: '6' },
+                { input: '-', variacao: 'primary' }
+            ],
+            [
+                { input: '1' },
+                { input: '2' },
+                { input: '3' },
+                { input: '+', variacao: 'primary' }
+            ],
+            [
+                { input: '0', className: 'flex-1 h-16' },
+                { input: ',' },
+                { input: '=', className: 'w-16 h-16 bg-[#7f45e2]' },
+            ]
+        ]
+
+        function Button({ variacao='default', className, children, ...props}) {
+            return (
+                <Texto as="button" variacao="heading" className={`
+                    flex items-center justify-center rounded-xl
+                    p-3 cursor-pointer text-(--text) 
+                    bg-linear-(--gradient) 
+                    hover:bg-linear-(--gradient-hover)
+                    shadow-(--shadow)
+                    ${variacaoBotao[variacao]}
+                    ${className ? className : ''}
+                    `}
+                    {...props}
+                >
+                    {children}    
+                </Texto>
+            )
+        }
+
+        function Cartao({ children, className, ...props}) {
+            return (
+                <div className={`
+                    bg-(--background) 
+                    shadow-(--shadow)
+                    rounded-2xl 
+                    ${className ? className : ''}
+                `}
+                {...props}
+                >
+                    {children}
+                </div>
+            )
+        }
+
+        const CalculadoraContext = React.createContext();
+
+        function CalculatoraProvider ({ children }) {
+            const [historico, setHistorico] = React.useState([]);
+            const historicoStorageKey = 'calculadora-historico';
+
+            React.useEffect(() => {
+                const salvarHistorico = localStorage.getItem(historicoStorageKey);
+                setHistorico(JSON.parse(salvarHistorico) || '[]');
+            }, []);
+
+            function adicionarHistorico(operacao, parsedResultado) {
+                setHistorico((prev) => {
+                    const adicionarHistorico = [...prev, `${operacao}=${parsedResultado}`]
+
+                    localStorage.setItem(historicoStorageKey, JSON.stringify(adicionarHistorico))
+                    return adicionarHistorico
+                })
+            }
+
+            return (
+                <CalculadoraContext.Provider value={{ historico, adicionarHistorico }}>
+                    { children }
+                </CalculadoraContext.Provider>
+            )
+        }
+
+        function Visor({ operacao, resultado }) {
+            return (
+                <div className={`flex flex-col gap-2 px-[1.375rem] cursor-default select-none`}>
+                    <Texto as="div" variacao="muted" className="flex items-center justify-end h-7">
+                        { resultado && operacao }
+                    </Texto>
+                    <div className="flex items-center justify-between h-9">
+                        <Texto variacao="muted">
+                            =
+                        </Texto>
+                        <Texto variacao="blast">
+                            { resultado || operacao }
+                        </Texto>
+                    </div>
+                </div>
+            )
+        }
+
+        function useCalculadora() {
+            const [operacao, setOperacao] = React.useState('');
+            const [resultado, setResultado] = React.useState('');
+            const { adicionarHistorico } = React.useContext(CalculadoraContext);
+
+            function doOperacao(input) {
+                if (input === 'C') {
+                    setOperacao("");
+                    setResultado("");
+                    return;
+                }
+
+                if (input === 'CE') {
+                    setResultado("");
+                    setOperacao(operacao.slice(0, -1));
+                    return;
+                }
+
+                if (input === '=') {
+                    const operacaoResultado = eval(operacao.replace(/,/g, '.'));
+                    const parsedResultado = operacaoResultado.toString()?.replace(/\./g, ',');
+                    setResultado(parsedResultado);
+                    adicionarHistorico(operacao, parsedResultado);
+                    return;
+                }
+
+                if (resultado) {
+                    setOperacao(isNaN(input) ? `${resultado}${input}` : input);
+                    setResultado("");
+                    return;
+                }
+
+                if (input === ',' && !operacao.endsWith(',')) {
+                    setOperacao(`${operacao},`);
+                    return;
+                }
+
+                setOperacao(`${operacao}${input}`);
+            }
+
+            return {
+                operacao,
+                resultado,
+                doOperacao
+            }
+        }
+
+        function Calculadora() {
+            const { operacao, resultado, doOperacao } = useCalculadora();
+
+            function handleInputClick(input) {
+                doOperacao(input);
+            }
+
+            return (
+                <Cartao className={`flex flex-col gap-[1.625rem] w-[22.25rem]
+                        pt-14 px-8 py-8                    
+                    `}>
+                    <Visor operacao={operacao} resultado={resultado} />
+                    <div className="flex flex-col gap-3">
+                        { buttons.map((row, index) => (
+                            <div key={`row-${index}`} className="flex gap-3">
+                                { row.map(button => (
+                                    <Button key={button.input}
+                                        className={button.className || "w-16 h-16"}
+                                        variacao={button.variacao}
+                                        onClick={() => handleInputClick(button.input)}
+                                    >
+                                        { button.input }
+                                    </Button>
+                                ))}
+                            </div>
+                        ))}
+                    </div>
+                </Cartao>
+            )
+        }
+
+        function Historico() {
+            const { historico } = React.useContext(CalculadoraContext);
+            return (
+                <Cartao className="w-full py-10 px-8">
+                    <Texto as="h1" variacao="heading" className="md-4">
+                        Histórico de operações    
+                    </Texto>
+
+                    { historico.langth > 0 ? (
+                        <ul className="flex flex-col gap-3">
+                            {historico.map((value, index) => (
+                                <Texto key={`item-${index}`} as="li">{value}</Texto>
+                            ))}
+                        </ul>
+                    ) : (
+                        <Texto as="p" variacao="muted">Nenhuma tem operação recente.</Texto>
+                    )}    
+                </Cartao>
+            )
+        }
+
+        function App() {
+            return (
+                <main className={`
+                    py-28 px-4 sm:px-10
+                    flex flex-col sm:flex-row
+                    items-center sm:items-stretch
+                    gap-2
+                `}>
+                    <CalculatoraProvider>
+                        <Calculadora />
+                        <Historico />
+                    </CalculatoraProvider>
+                </main>
+            )
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render( <App />)
+    </script>
+</body>
+</html>

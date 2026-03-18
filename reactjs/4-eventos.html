@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        function Alerta() {
+            function handleAlertaClick(event) {
+                console.log(event)
+                alert('Clicou no botão!')
+            }            
+            return (
+                <button type="button" onClick={handleAlertaClick}>Mostrar Alerta</button>
+            )
+        }
+
+        function Alerta2() {
+            function handleAlertaClick(msg) {
+                alert(msg)
+            }
+
+            return (
+                <button type="button" onClick={() => handleAlertaClick("Uma mensagem via param!")}>
+                    Mostrar alerta com Parâmetro    
+                </button>
+            )
+        }
+
+        function Alerta3() {
+            function handleAlertaClick(event) {
+                alert(event.target.previousSiblig.value);
+            }
+
+            function handleInputChange(event) {
+                console.log(event.target.value);
+            }
+
+            return (
+                <div>
+                    <input type="text" placeholder="Digite algo..." onChange={handleInputChange} />
+                    <button onClick={handleAlertaClick}>
+                        Mostrar alerta com Parâmetro2    
+                    </button>    
+                </div>
+            )
+        }
+
+        function App() {
+            return (
+                <main className="p-3">
+                         <Alerta />
+                         <Alerta2 />
+                         <Alerta3 />
+                </main>
+            )
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+    </script>
+</body>
+</html>

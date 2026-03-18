@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js</title>
+</head>
+<body>
+    <div id="root" class="bg-blue"></div>
+
+    <!-- <script src="https://unpkg.com/@tailwindcss/browser@4"></script> -->
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+        const usuarios = [
+            {id: 1, nome: 'Anna'},
+            {id: 2, nome: 'Maria'},
+            {id: 3, nome: 'Ariel'},
+        ];
+
+        function App() {
+            return (
+                <main>
+                    
+                    <ul>
+                        {usuarios.map(usuario =>
+                            <li key={usuario.id}>{usuario.nome}</li>
+                        )}
+                    </ul>
+                </main>
+            )
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+    </script>
+</body>
+</html>

@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta nome="viewport" content="width=device-width, initial-scale=1.0">
+    <title>React.js</title>
+</head>
+<body>
+    <div id="root"></div>
+
+    <script src="https://unpkg.com/@tailwindcss/browser@4"></script>
+    <script src="https://unpkg.com/react@18/umd/react.development.js"></script>
+    <script src="https://unpkg.com/react-dom@18/umd/react-dom.development.js"></script>
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+
+    <script type="text/babel">
+
+        function ListaNomes() {
+            const [nomes] = React.useState(['Anna', 'Maria', 'Ariel', 'Lucia', 'Camille']);
+            const [search, setSearch] = React.useState('');
+
+            return (
+                <ul>
+                    <input type="text" 
+                        placeholder="Buscar por nome..."
+                        value={search}
+                        onChange={e => setSearch(e.target.value)}
+                        className="mb-3 p-2 rounded border border-gray-300"
+                    />
+                    {nomes 
+                        .filter((nome) => 
+                    nome.toLowerCase().includes(search.toLowerCase())
+                    )
+                        .map((nome, index) => (
+                            <li key={`${index}-${nome}`} className="p-2 border-b border-gray-300">{nome}</li>
+                        ))
+                    }
+                </ul>
+            )
+        }
+
+        function App() {
+            return (
+                <main className="p-3">
+                    <ListaNomes />
+                </main>
+            )
+        }
+
+        ReactDOM.createRoot(document.getElementById('root')).render(<App />)
+    </script>
+</body>
+</html>

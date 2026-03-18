@@ -1,0 +1,9 @@
+body .colorido {
+    background-color: #e97474;
+    color: #000000;
+}
+
+.colorido h1 {
+    margin: 0;
+    font-size: 70px;
+}
